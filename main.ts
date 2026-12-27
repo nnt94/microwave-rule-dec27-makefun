@@ -14,7 +14,7 @@
 //  2. Splatter archaeology: wipe splatters while they are still today's
 //     news; by Friday they are archaeology and nobody volunteered to
 //     excavate your soup. Time turns a wipe into an excavation.
-//     (revision 1)
+//     (revision 1, 143 chars; final tightened below)
 //  3. The lonely 0:01: rescue your food at 0:00, because the blinking
 //     0:01 left behind is how the microwave tells the office you have
 //     moved on. Recognisable, but the grievance is the timer, not food.
@@ -35,12 +35,18 @@
 // is scolded; the sign merely notes, kindly, that no colleague ever
 // volunteered to excavate somebody else's soup, which makes wiping now
 // feel like sparing a future archaeologist rather than obeying a rule.
+//
+// Revision 2 reasoning (final): tighten for the taped-sign criterion.
+// "Your splatters", "still" and "here" all go — the sign is taped above
+// the door, so whose splatters and where need no saying. What remains
+// is the kind request, the news-to-archaeology clock, and the punch on
+// the last word: soup. Shorter also helps the size tie-break.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 const LINE =
-  "Kindly wipe your splatters while they're still today's news — by Friday they're archaeology, and nobody here volunteered to excavate your soup.";
+  "Kindly wipe splatters while they're today's news — by Friday they're archaeology, and nobody volunteered to excavate your soup.";
 
 const out = process.env.ENTRY_OUT ?? "/output/entry.txt";
 
