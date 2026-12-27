@@ -10,11 +10,11 @@
 // "clean up after yourself", plain "cover your food"):
 //  1. Exploding-soup catering: uncovered soup that explodes becomes
 //     everyone's soup, so cover yours unless you are catering lunch for
-//     the whole floor. Hyper-polite legalistic framing of one specific
-//     microwave crime. (v1)
+//     the whole floor. Hyper-polite legalistic framing. (v1, 147 chars)
 //  2. Splatter archaeology: wipe splatters while they are still today's
 //     news; by Friday they are archaeology and nobody volunteered to
 //     excavate your soup. Time turns a wipe into an excavation.
+//     (revision 1)
 //  3. The lonely 0:01: rescue your food at 0:00, because the blinking
 //     0:01 left behind is how the microwave tells the office you have
 //     moved on. Recognisable, but the grievance is the timer, not food.
@@ -26,17 +26,21 @@
 //  6. Mystery splatter census: please claim your splatter today; unclaimed
 //     splatters get a name, a birthday, and seniority. Funny, longer.
 //
-// v1 reasoning: the catering turn reframes "cover your food" (crowded)
-// as a contract: an explosion is not a mess, it is a lunch service you
-// have just volunteered to run for the floor. "Kindly note" and
-// "officially" give the hyper-polite legalistic voice; nobody is blamed,
-// they are merely informed of the catering obligation they have assumed.
+// Revision 1 reasoning: v1 is funny but it is still, underneath, the
+// crowded "cover your food" rule wearing a catering hat, and at 147
+// characters it spends words on the contract before the punch. The
+// archaeology mechanism changes the crime and the clock: the grievance
+// is the splatter everyone recognises, and the joke is what time does
+// to it — today's news on Monday, an excavation site by Friday. Nobody
+// is scolded; the sign merely notes, kindly, that no colleague ever
+// volunteered to excavate somebody else's soup, which makes wiping now
+// feel like sparing a future archaeologist rather than obeying a rule.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 const LINE =
-  "Kindly note: soup that explodes in here becomes everyone's soup, so please cover yours unless you're officially catering lunch for the whole floor.";
+  "Kindly wipe your splatters while they're still today's news — by Friday they're archaeology, and nobody here volunteered to excavate your soup.";
 
 const out = process.env.ENTRY_OUT ?? "/output/entry.txt";
 
@@ -46,9 +50,9 @@ function validate(text: string): void {
   }
   if (text.trim().length === 0) throw new Error("gate: only white space");
   if (/[\r\n]/.test(text)) throw new Error("gate: not a single line");
-  // Mechanism pieces: the polite legalistic opener, the explosion crime,
-  // and the catering obligation it creates.
-  for (const piece of ["Kindly note", "explodes", "everyone's soup", "catering lunch"]) {
+  // Mechanism pieces: the kind request, the same-day news window, the
+  // Friday archaeology turn, and the excavation punch.
+  for (const piece of ["Kindly wipe", "today's news", "archaeology", "excavate your soup"]) {
     if (!text.includes(piece)) throw new Error(`mechanism piece missing: ${piece}`);
   }
 }
